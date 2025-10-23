@@ -8,7 +8,7 @@ def get_file_content(working_directory, file_path):
 
     # Checks if absolute path to directory is within boundaries of working directory
     if os.path.abspath(working_directory) not in abs_file_path:
-        return f'Error: Cannot list "{file_path}" as it is outside the permitted working directory'
+        return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
 
     # Checks if the given file path is not a file path
     if not os.path.isfile(abs_file_path):
