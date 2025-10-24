@@ -19,15 +19,9 @@ def run_python_file(working_directory, file_path, args=[]):
     if not file_path.endswith(".py"):
         return f'Error: "{file_path}" is not a Python file.'
     
-    print("I got here!!!")
-    
     # Attempts to execute the Python file
     try:
-        print("Now I'm here!")
-        print(args)
-        print(abs_file_path)
-        print(working_directory)
-        completed_process = subprocess.run(args, timeout=30, capture_output=True, input=abs_file_path, shell=True)
+        completed_process = subprocess.run(['python3', abs_file_path, *args], timeout=30, capture_output=True, text=True)
         completed_message = f'STDOUT: {completed_process.stdout}\nSTDERR: {completed_process.stderr}'
         completed_message += f'\nProcess exited with code {completed_process.returncode}' if completed_process.returncode != 0 else ""
         completed_message += f'\nNo output produced' if not completed_process.stdout else ""
