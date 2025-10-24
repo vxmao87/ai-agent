@@ -21,11 +21,26 @@ def run_python_file(working_directory, file_path, args=[]):
     
     # Attempts to execute the Python file
     try:
-        completed_process = subprocess.run(['python3', abs_file_path, *args], timeout=30, capture_output=True, text=True)
-        completed_message = f'STDOUT: {completed_process.stdout}\nSTDERR: {completed_process.stderr}'
-        completed_message += f'\nProcess exited with code {completed_process.returncode}' if completed_process.returncode != 0 else ""
-        completed_message += f'\nNo output produced' if not completed_process.stdout else ""
-        return completed_message
+        commands = ['python', abs_file_path]
+        if args:
+            commands.extend(args)
+        completed_process = subprocess.run(
+            commands,
+            timeout=30,
+            capture_output=True,
+            text=True,
+            cwd=abs_working_dir
+        )
+        completed_message = []
+        if completed_process.stdout:
+            completed_message.append(f'STDOUT:\n{completed_process.stdout}')
+        if completed_process.stderr:
+            completed_message.append(f'STDERR:\n{completed_process.stderr}')
+
+        if completed_process.returncode != 0:
+            completed_message.append(f"Process exited with code {completed_process.returncode}")
+
+        return "\n".join(completed_message) if completed_message else "No output produced."
     except Exception as e:
         return f"Error: executing Python file: {e}"
     

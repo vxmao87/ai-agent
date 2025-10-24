@@ -72,7 +72,11 @@ def test_run_python_file():
     print("TEST #6")
     print(run_python_file.run_python_file("calculator", "lorem.txt"))
 
+def test_function_dec():
+    print("Type 'uv run main.py \"what files are in the root?\"' in the Terminal for Test #1.")
+    print("Type 'uv run main.py \"what files are in the pkg directory?\"' in the Terminal for Test #2.")
+
 # test_get_files_info()
 # test_get_file_content()
 # test_write_file()
-test_run_python_file()
+# test_run_python_file()
