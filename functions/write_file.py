@@ -2,18 +2,29 @@ import os
 
 
 def write_file(working_directory, file_path, content):
-    # Creates the relative path
+    # Creates the absolute paths path
+    abs_working_dir = os.path.abspath(working_directory)
     abs_file_path = os.path.abspath(os.path.join(working_directory, file_path))
 
     # Checks if absolute path to directory is within boundaries of working directory
-    if os.path.abspath(working_directory) not in abs_file_path:
+    if not abs_file_path.startswith(abs_working_dir):
         return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
     
-    # writes the content to an existing file, or creates it before writing to it. Handles unknown errors
+    # Creates the directory if it does not exist
+    if not os.path.exists(abs_file_path):
+        try:
+            os.makedirs(os.path.dirname(abs_file_path), exist_ok=True)
+        except Exception as e:
+            return f"Error: creating directory: {e}"
+        
+    # Exits the program if the absolute file path is actually a directory
+    if os.path.exists(abs_file_path) and os.path.isdir(abs_file_path):
+        return f'Error: "{file_path}" is a directory, not a file'
+    
+    # writes the content to an existing file, or creates it before writing to it
     try:
         with open(abs_file_path, "w") as file:
             file.write(content)
+        return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
     except Exception:
         return f'Error: Cannot write to "{file_path}", unknown error occured.'
-    
-    return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'

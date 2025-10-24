@@ -1,4 +1,4 @@
-from functions import get_files_info, get_file_content, write_file
+from functions import get_files_info, get_file_content, write_file, run_python_file
 
 
 def test_get_files_info():
@@ -51,6 +51,28 @@ def test_write_file():
     print("TEST #3")
     print(write_file.write_file("calculator", "/tmp/temp.txt", "this should not be allowed"))
 
+
+def test_run_python_file():
+    print("=======================================")
+    print("TEST #1")
+    print(run_python_file.run_python_file("calculator", "main.py"))
+    print("=======================================")
+    print("TEST #2")
+    print(run_python_file.run_python_file("calculator", "main.py", ["3 + 5"]))
+    # print("=======================================")
+    # print("TEST #3")
+    # print(run_python_file.run_python_file("calculator", "tests.py"))
+    # print("=======================================")
+    # print("TEST #4")
+    # print(run_python_file.run_python_file("calculator", "../main.py"))
+    # print("=======================================")
+    # print("TEST #5")
+    # print(run_python_file.run_python_file("calculator", "nonexistent.py"))
+    # print("=======================================")
+    # print("TEST #6")
+    # print(run_python_file.run_python_file("calculator", "lorem.txt"))
+
 # test_get_files_info()
 # test_get_file_content()
-test_write_file()
+# test_write_file()
+test_run_python_file()

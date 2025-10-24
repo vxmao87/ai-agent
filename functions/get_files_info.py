@@ -15,11 +15,14 @@ def get_files_info(working_directory, directory="."):
         return f'Error: "{directory}" is not a directory'
     
     # Creates a list of the contents and info about each inside the directory
-    directory_lis = []
-    for content in os.listdir(os.path.abspath(relative_path)):
-        content_name = os.path.abspath(f"{relative_path}/{content}")
-        file_size = os.path.getsize(content_name)
-        is_dir = os.path.isdir(content_name)
-        directory_lis.append(f"- {content}: file_size={file_size}, is_dir={is_dir}")
+    try:
+        directory_lis = []
+        for content in os.listdir(os.path.abspath(relative_path)):
+            content_name = os.path.abspath(f"{relative_path}/{content}")
+            file_size = os.path.getsize(content_name)
+            is_dir = os.path.isdir(content_name)
+            directory_lis.append(f"- {content}: file_size={file_size}, is_dir={is_dir}")
 
-    return "\n".join(directory_lis)
+        return "\n".join(directory_lis)
+    except Exception as e:
+        return f'Error listing files: {e}'

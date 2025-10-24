@@ -3,11 +3,12 @@ from config import MAX_CHARS
 
 
 def get_file_content(working_directory, file_path):
-    # Creates the relative path
+    # Creates the absolute paths path
+    abs_working_dir = os.path.abspath(working_directory)
     abs_file_path = os.path.abspath(os.path.join(working_directory, file_path))
 
     # Checks if absolute path to directory is within boundaries of working directory
-    if os.path.abspath(working_directory) not in abs_file_path:
+    if not abs_file_path.startswith(abs_working_dir):
         return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
 
     # Checks if the given file path is not a file path
