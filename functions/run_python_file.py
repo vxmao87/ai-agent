@@ -1,5 +1,6 @@
 import os
 import subprocess
+from google.genai import types
 
 
 def run_python_file(working_directory, file_path, args=[]):
@@ -43,4 +44,19 @@ def run_python_file(working_directory, file_path, args=[]):
         return "\n".join(completed_message) if completed_message else "No output produced."
     except Exception as e:
         return f"Error: executing Python file: {e}"
+    
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Executes the given Python file, constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The path of the file to run. It must be a Python file that ends with .py to be valid for this function to run.",
+            ),
+        },
+    ),
+)
     

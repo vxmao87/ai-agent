@@ -1,5 +1,6 @@
 import os
 from config import MAX_CHARS
+from google.genai import types
 
 
 def get_file_content(working_directory, file_path):
@@ -21,3 +22,18 @@ def get_file_content(working_directory, file_path):
         file_content_string = content[:MAX_CHARS] + (f'[...File "{file_path}" truncated at 10000 characters]' 
                                                      if len(content) > MAX_CHARS else "")
         return file_content_string
+    
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Displays a document constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The path of the file to get information from.",
+            ),
+        },
+    ),
+)
