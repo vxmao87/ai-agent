@@ -73,12 +73,15 @@ def test_run_python_file():
     print(run_python_file.run_python_file("calculator", "lorem.txt"))
 
 def test_function_dec():
-    print("Type 'uv run main.py \"what files are in the root?\"' in the Terminal for Test #1.")
-    print("Type 'uv run main.py \"what files are in the pkg directory?\"' in the Terminal for Test #2.")
-    print("Type 'uv run main.py \"read the contents of main.py\"' in the Terminal for Test #3.")
-    print("Type 'uv run main.py \"write 'hello' to main.txt\"' in the Terminal for Test #4.")
-    print("Type 'uv run main.py \"run main.py\"' in the Terminal for Test #5.")
-    print("Type 'uv run main.py \"list the contents of the pkg directory\"' in the Terminal for Test #6.")
+    pass
+"""
+    uv run main.py "what files are in the root?"
+    uv run main.py "what files are in the pkg directory?"
+    uv run main.py "read the contents of main.py"
+    uv run main.py "write 'hello' to main.txt"
+    uv run main.py "run main.py"
+    uv run main.py "list the contents of the pkg directory"
+"""
 
 # test_get_files_info()
 # test_get_file_content()

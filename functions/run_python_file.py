@@ -34,8 +34,10 @@ def run_python_file(working_directory, file_path, args=[]):
         )
         completed_message = []
         if completed_process.stdout:
+            print(completed_process.stdout, end="")
             completed_message.append(f'STDOUT:\n{completed_process.stdout}')
         if completed_process.stderr:
+            print(completed_process.stderr, end="")
             completed_message.append(f'STDERR:\n{completed_process.stderr}')
 
         if completed_process.returncode != 0:
@@ -48,15 +50,24 @@ def run_python_file(working_directory, file_path, args=[]):
 
 schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
-    description="Executes the given Python file, constrained to the working directory.",
+    description="Executes a Python file within the working directory and returns the output from the interpreter.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="The path of the file to run. It must be a Python file that ends with .py to be valid for this function to run.",
+                description="Path to the Python file to execute, relative to the working directory.",
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(
+                    type=types.Type.STRING,
+                    description="Optional arguments to pass to the Python file.",
+                ),
+                description="Optional arguments to pass to the Python file.",
             ),
         },
+        required=["file_path"],
     ),
 )
     

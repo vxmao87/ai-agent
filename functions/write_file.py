@@ -33,18 +33,19 @@ def write_file(working_directory, file_path, content):
 
 schema_write_file = types.FunctionDeclaration(
     name="write_file",
-    description="Writes content to a file that is within the working directory.",
+    description="Writes content to a file within the working directory. Creates the file if it doesn't exist.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="The path of the file to write content to. If one does not exist, the file and its directories are created.",
+                description="Path to the file to write, relative to the working directory.",
             ),
             "content": types.Schema(
                 type=types.Type.STRING,
-                description="Text content that is to be written (or overwritten) into the given file.",
+                description="Content to write to the file.",
             ),
         },
+        required=["file_path", "content"],
     ),
 )

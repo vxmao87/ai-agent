@@ -3,7 +3,7 @@ import sys
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from call_function import available_functions
+from call_function import call_function, available_functions
 from prompts import system_prompt
 
 
@@ -44,12 +44,11 @@ def generate_content(client, messages, verbose):
         model="gemini-2.0-flash-001",
         contents=messages,
         config=types.GenerateContentConfig(
-            tools=[available_functions],
-            system_instruction=system_prompt),
+            tools=[available_functions], system_instruction=system_prompt
+        ),
     )
 
     if verbose:
-        print(f"User prompt: {sys.argv[1]}")
         print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
         print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 
@@ -57,7 +56,16 @@ def generate_content(client, messages, verbose):
         return response.text
     
     for function_call_part in response.function_calls:
-        print(f"Calling function: {function_call_part.name}({function_call_part.args})")
+        # print(f"Calling function: {function_call_part.name}({function_call_part.args})")
+        function_call_result = call_function(function_call_part, verbose)
+        function_call_result_part = function_call_result.parts[0].function_response.response
+        if not function_call_result_part:
+            raise Exception("No response data given.")
+        
+        if verbose:
+            print(f"-> {function_call_result_part}")
+    
+
 
 
 if __name__ == "__main__":
