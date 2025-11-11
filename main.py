@@ -8,7 +8,8 @@ from prompts import system_prompt
 from config import MAX_ITERATIONS
 
 
-# Main prompt: "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
+# Main prompt: uv run main.py "how does the calculator render results to the console?"
+# Prompt: uv run main.py "Fix the bug: 3 + 7 * 2 shouldn't be 20"
 # Format to follow: uv run main,py "<prompt>" (--verbose)
 def main():
     print("Hello from ai-agent!")
